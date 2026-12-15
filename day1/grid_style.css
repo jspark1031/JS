@@ -1,0 +1,172 @@
+/* =========================================================
+   grid_style.css — 박햄찌 이력서에 추가한 CSS Grid 레이아웃
+   (기존 resume_style.css 뒤에 불러와서 필요한 부분만 덧씌움)
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. At a Glance — 한눈에 보는 요약 카드 (4칸 고정 그리드)
+   --------------------------------------------------------- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 같은 너비(1fr)의 칸 4개 */
+    gap: 16px;                             /* 칸 사이 간격 */
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    display: grid;
+    justify-items: center;   /* 칸 안의 내용을 가로 가운데 정렬 */
+    gap: 4px;
+    padding: 20px 10px;
+    border-radius: 12px;
+    background-color: #f0f2f5;
+    text-align: center;
+}
+
+.stat-card i {
+    font-size: 1.4em;
+    color: #476282;
+}
+
+.stat-number {
+    font-size: 1.8em;
+    font-weight: 800;
+    color: #222;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.85em;
+    color: #888;
+}
+
+
+/* ---------------------------------------------------------
+   2. Skills — 기술 그룹을 2열 카드로 배치
+   --------------------------------------------------------- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2열 */
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+/* 기존 .skills-group을 카드 모양으로 */
+.skills-grid .skills-group {
+    margin-bottom: 0;
+    padding: 16px 20px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+}
+
+.skills-grid .skills-group h3 {
+    margin-top: 0;
+}
+
+
+/* ---------------------------------------------------------
+   3. Experience — 미니 프로젝트를 카드 그리드로
+      auto-fit + minmax: 화면 너비에 맞춰 칸 수가 자동으로 바뀜
+   --------------------------------------------------------- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    list-style: none;
+    padding-left: 0 !important; /* 기존 .details의 들여쓰기 제거 */
+    margin-top: 10px !important;
+}
+
+.project-grid li {
+    display: grid;
+    grid-template-rows: auto 1fr; /* 윗줄(번호)은 내용만큼, 아랫줄(설명)은 남은 공간 전부 */
+    gap: 6px;
+    margin-bottom: 0 !important;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background-color: #fafafa;
+    border: 1px solid #eee;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.project-grid li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.project-grid .project-no {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: #476282;
+    letter-spacing: 1px;
+}
+
+
+/* ---------------------------------------------------------
+   4. Awards + Certifications — grid-template-areas로 나란히 배치
+   --------------------------------------------------------- */
+.history-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "education education"        /* 1행: 학력이 두 칸 모두 차지 */
+        "awards    certifications";  /* 2행: 수상 | 자격증 나란히 */
+    column-gap: 32px;
+}
+
+.history-grid .education      { grid-area: education; }
+.history-grid .awards         { grid-area: awards; }
+.history-grid .certifications { grid-area: certifications; }
+
+/* 반 칸 너비에서는 날짜 열을 좁게 */
+.history-grid .awards .education-table th,
+.history-grid .certifications .education-table th {
+    width: 80px;
+}
+
+
+/* ---------------------------------------------------------
+   5. 반응형 — 화면이 좁아지면 그리드 칸 수 줄이기
+   --------------------------------------------------------- */
+@media (max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr); /* 4칸 → 2칸 */
+    }
+}
+
+@media (max-width: 760px) {
+    /* 사이드바를 위쪽 가로 메뉴로 */
+    body {
+        padding: 0;
+    }
+
+    .sidebar {
+        position: static;
+        width: auto;
+        height: auto;
+        padding: 14px 0;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .container {
+        margin: 16px;
+        padding: 24px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr; /* 2열 → 1열 */
+    }
+
+    .history-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:        /* 세로로 한 줄씩 */
+            "education"
+            "awards"
+            "certifications";
+    }
+}
